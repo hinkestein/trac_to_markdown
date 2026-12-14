@@ -32,6 +32,8 @@ import shutil
 import trac.attachment
 import trac.env
 
+from pathlib import Path
+
 
 def preprocessing(text):
     """
@@ -112,7 +114,9 @@ def format_title_index(text, env_path, trac_link):
 
     base_link = f'https://{trac_link}/wiki/'
 
-    database_connection = sqlite3.connect(f'{env_path}\\db\\trac.db')
+    database_connection = sqlite3.connect(Path(env_path)/"db"/"trac.db")  # f'{env_path}/db/trac.db')
+    print(f'database_connection: {str(database_connection)}')
+
     cursor = database_connection.cursor()
 
     for m in match:
@@ -386,7 +390,10 @@ def format_attachments(wiki_attachments, attachment_path, wiki_name, text):
         wiki_attachments (dict of {str : list}): Updated list of all attachments for each wiki
                                                  after they are moved to the Attachments folder
     """
-    directory = f'C:\\Users\\v.trajkosk\\infoware-trac-wiki\\Attachments\\{wiki_name}\\'
+    # directory = f'C:\\Users\\v.trajkosk\\infoware-trac-wiki\\Attachments\\{wiki_name}\\'  # XXX hardcoded windows path
+    directory = Path(f'{env_path}/Attachments/{wiki_name}')  # 
+    print(f'directory: {str(directory)}')
+
     os.makedirs(os.path.dirname(directory), exist_ok=True)
 
     image_pattern = r'\[\[Image\((.+?\.\w+)(\,\w+)?\)\]\]'
@@ -765,7 +772,11 @@ def get_specific_wiki(env_path, wiki_name):
     Returns:
         wiki (tuple(str, str, str)): Wiki object
     """
-    database_connection = sqlite3.connect(f'{env_path}\\db\\trac.db')
+    # database_connection = sqlite3.connect(f'{env_path}\\db\\trac.db')  # XXX hardcoded windows path
+    db_path = Path(f'{env_path}/db/trac.db')
+    print(f'db_path: {str(db_path)}')
+    
+    database_connection = sqlite3.connect(db_path)
     cursor = database_connection.cursor()
 
     wiki_query = f"""
@@ -794,7 +805,11 @@ def get_all_wikis(env_path, date, ignored_wikis):
     Returns:
         wikis (list of tuple(str, str, str)): List of Wiki objects
     """
-    database_connection = sqlite3.connect(f'{env_path}\\db\\trac.db')
+    # database_connection = sqlite3.connect(f'{env_path}\\db\\trac.db')  # XXX hardcoded windows path
+    db_path = Path(f'{env_path}/db/trac.db')
+    print(f'db_path: {str(db_path)}')
+    
+    database_connection = sqlite3.connect(db_path)
     cursor = database_connection.cursor()
 
     trac_timestamp = int(datetime.datetime.strptime(date, r'%Y-%m-%d').timestamp() * (10**6))
