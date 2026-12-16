@@ -75,31 +75,31 @@ The script can be run with different options depending on the user's needs. Belo
 1.  **Run script if config file is created in `trac_to_markdown/format_wikis_config.py`:**
 
     ``` bash
-    python wikis_migration.py
+    python format_wikis.py
     ```
 
 2.  **Specify date to include wikis from:**
 
     ``` bash
-    python wikis_migration.py --date 2014-05-10
+    python format_wikis.py --date 2014-05-10
     ```
 
 3.  **Migrate only one wiki:**
 
     ``` bash
-    python wikis_migration.py --wiki-name ExampleWikiName
+    python format_wikis.py --wiki-name ExampleWikiName
     ```
 
 4.  **Run script with config file at a custom path:**
 
     ``` bash
-    python wikis_migration.py --config path/to/config_file
+    python format_wikis.py --config path/to/config_file
     ```
 
 5.  **Run script without a config file:**
 
     ``` bash
-    python wikis_migration.py path_to_trac_env path_to_new_wikis_folder
+    python format_wikis.py path_to_trac_env path_to_new_wikis_folder
     ```
 
 ## Next steps
