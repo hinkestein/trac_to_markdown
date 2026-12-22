@@ -363,7 +363,7 @@ def format_ticket_links(text, trac_link):
     return text
 
 
-def format_attachments(wiki_attachments, attachment_path, wiki_name, text):
+def format_attachments(wiki_attachments, attachment_path, wiki_name, text, new_wikis_folder):
     """
     Formats wiki attachments in provided text string and
     copies each attachment to the wiki's subfolder.
@@ -384,6 +384,7 @@ def format_attachments(wiki_attachments, attachment_path, wiki_name, text):
         attachment_path (dict of {str : str}): Path to each attachment
         wiki_name (str): Name of wiki which is currently formatted
         text (str): Text in Trac markdown to be formatted
+        new_wikis_folder (str): path for the new wiki root folder
 
     Returns:
         text (str): Formatted text in standard markdown
@@ -398,7 +399,7 @@ def format_attachments(wiki_attachments, attachment_path, wiki_name, text):
     att_dir = ".attachments"
     
     # directory = f'C:\\Users\\v.trajkosk\\infoware-trac-wiki\\Attachments\\{wiki_name}\\'  # XXX hardcoded windows path
-    directory = Path(f'{env_path}/{att_dir}/{wiki_name}')  # 
+    directory = Path(f'{new_wikis_folder}/{att_dir}/{wiki_name}')  # 
     print(f'directory: {str(directory)}')
 
     os.makedirs(os.path.dirname(directory), exist_ok=True)
@@ -896,7 +897,7 @@ def format_all_wikis(env_path, wikis, wiki_attachments, attachment_path, new_wik
         text = format_italic(text)
 
         wiki_name = wiki[0]
-        text, wiki_attachments = format_attachments(wiki_attachments, attachment_path, wiki_name, text)
+        text, wiki_attachments = format_attachments(wiki_attachments, attachment_path, wiki_name, text, new_wikis_folder)
 
         text = postprocessing(text)
 
