@@ -115,7 +115,7 @@ def format_title_index(text, env_path, trac_link):
     base_link = f'https://{trac_link}/wiki/'
 
     database_connection = sqlite3.connect(Path(env_path)/"db"/"trac.db")  # f'{env_path}/db/trac.db')
-    print(f'database_connection: {str(database_connection)}')
+    # print(f'database_connection: {str(database_connection)}')
 
     cursor = database_connection.cursor()
 
@@ -390,6 +390,7 @@ def format_attachments(wiki_attachments, attachment_path, wiki_name, text, new_w
         text (str): Formatted text in standard markdown
         wiki_attachments (dict of {str : list}): Updated list of all attachments for each wiki
                                                  after they are moved to the Attachments folder
+        new_wiki_name (str): new changed wiki filename
     """
     # print(f"wiki_attachments: {wiki_attachments}")  # this is a dict
     # print(f"attachment_path: {attachment_path}")  # this is a dict
@@ -420,9 +421,12 @@ def format_attachments(wiki_attachments, attachment_path, wiki_name, text, new_w
         # can't render attachments with whitespace in the name
         new_filename = ''.join(filename.split())
 
-        new_location = f'{directory}{new_filename}'
+        new_location = f'{directory}/{new_filename}'
 
+        # fix wiki name XXX
         new_wiki_name = wiki_name.replace('\\', '/')
+        new_wiki_name = new_wiki_name.replace(' ', '-')
+
         new_location = f"/{att_dir}/{new_wiki_name}/{new_filename}"
 
         replacement = f'![{new_filename}]({new_location})'
@@ -447,7 +451,7 @@ def format_attachments(wiki_attachments, attachment_path, wiki_name, text, new_w
 
         del wiki_attachments[wiki_name]
 
-    return text, wiki_attachments
+    return text, wiki_attachments, new_wiki_name
 
 
 def format_unordered_lists(text):
@@ -897,7 +901,7 @@ def format_all_wikis(env_path, wikis, wiki_attachments, attachment_path, new_wik
         text = format_italic(text)
 
         wiki_name = wiki[0]
-        text, wiki_attachments = format_attachments(wiki_attachments, attachment_path, wiki_name, text, new_wikis_folder)
+        text, wiki_attachments, wiki_name = format_attachments(wiki_attachments, attachment_path, wiki_name, text, new_wikis_folder)
 
         text = postprocessing(text)
 
