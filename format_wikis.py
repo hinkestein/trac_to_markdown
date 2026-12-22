@@ -390,8 +390,15 @@ def format_attachments(wiki_attachments, attachment_path, wiki_name, text):
         wiki_attachments (dict of {str : list}): Updated list of all attachments for each wiki
                                                  after they are moved to the Attachments folder
     """
+    # print(f"wiki_attachments: {wiki_attachments}")  # this is a dict
+    # print(f"attachment_path: {attachment_path}")  # this is a dict
+    print(f"wiki_name: {wiki_name}")
+    
+    # attachment directory
+    att_dir = ".attachments"
+    
     # directory = f'C:\\Users\\v.trajkosk\\infoware-trac-wiki\\Attachments\\{wiki_name}\\'  # XXX hardcoded windows path
-    directory = Path(f'{env_path}/Attachments/{wiki_name}')  # 
+    directory = Path(f'{env_path}/{att_dir}/{wiki_name}')  # 
     print(f'directory: {str(directory)}')
 
     os.makedirs(os.path.dirname(directory), exist_ok=True)
@@ -415,7 +422,7 @@ def format_attachments(wiki_attachments, attachment_path, wiki_name, text):
         new_location = f'{directory}{new_filename}'
 
         new_wiki_name = wiki_name.replace('\\', '/')
-        new_location = f"/Attachments/{new_wiki_name}/{new_filename}"
+        new_location = f"/{att_dir}/{new_wiki_name}/{new_filename}"
 
         replacement = f'![{new_filename}]({new_location})'
         text = re.sub(image_pattern, replacement, text, 1)
@@ -888,13 +895,14 @@ def format_all_wikis(env_path, wikis, wiki_attachments, attachment_path, new_wik
         # NOTE: Italic must be called after bold
         text = format_italic(text)
 
+        wiki_name = wiki[0]
         text, wiki_attachments = format_attachments(wiki_attachments, attachment_path, wiki_name, text)
 
         text = postprocessing(text)
 
-        wiki_name = wiki_name.replace('/', '\\')
+        # wiki_name = wiki_name.replace('/', '\\')  # windows path?
         
-        file_path = new_wikis_folder + f'\\{wiki_name}.md'
+        file_path = new_wikis_folder + f'/{wiki_name}.md'  # f'\\{wiki_name}.md'
         os.makedirs(os.path.dirname(file_path), exist_ok=True)
 
         with open(file_path, 'w', encoding='utf-8') as file:
@@ -936,6 +944,8 @@ def main():
 
     args = parser.parse_args()
 
+    print(f"args: {args}")
+    
     config = importlib.import_module(args.config)
 
     env_path = args.environment or config.trac_env_path
@@ -959,6 +969,23 @@ def main():
 
     wiki_attachments, attachment_path = get_attachments_and_paths(wikis, env)
 
+    print(f"""
+    env_path: {env_path}
+    env: {env}
+    new_wikis_folder: {new_wikis_folder}
+    date: {date}
+    ignored_wikis: {ignored_wikis}
+    trac_link: {trac_link}
+    docs_link: {docs_link}
+    code_link: {code_link}
+    wiki_name: {wiki_name}
+    """)
+    # 
+    # wiki_attachments: {wiki_attachments}
+    # attachment_path: {attachment_path}
+    # get_all_wikis: {get_all_wikis(env_path, date, ignored_wikis)}
+    # 
+    
     format_all_wikis(env_path, wikis, wiki_attachments, attachment_path, new_wikis_folder, trac_link, docs_link, code_link)
 
 
