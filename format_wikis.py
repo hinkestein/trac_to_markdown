@@ -915,13 +915,13 @@ def format_all_wikis(env_path, wikis, wiki_attachments, attachment_path, new_wik
         text = format_italic(text)
 
         wiki_name = wiki[0]
-        text, wiki_attachments, wiki_name = format_attachments(wiki_attachments, attachment_path, wiki_name, text, new_wikis_folder)
+        text, wiki_attachments = format_attachments(wiki_attachments, attachment_path, wiki_name, text, new_wikis_folder)
 
         text = postprocessing(text)
 
-        # wiki_name = wiki_name.replace('/', '\\')  # windows path?
+        new_wiki_name = format_wiki_name(wiki_name)
         
-        file_path = new_wikis_folder + f'/{wiki_name}.md'  # f'\\{wiki_name}.md'
+        file_path = new_wikis_folder + f'/{new_wiki_name}.md'  # f'\\{wiki_name}.md'
         os.makedirs(os.path.dirname(file_path), exist_ok=True)
 
         with open(file_path, 'w', encoding='utf-8') as file:
