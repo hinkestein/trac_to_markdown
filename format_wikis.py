@@ -526,7 +526,8 @@ def format_tables(text):
     Returns:
         text (str): Formatted text in standard markdown
     """
-    table_pattern = r"(\|\|\s*'''.+'''\s*\|\|)"
+    # table_pattern = r"(\|\|\s*'''.+'''\s*\|\|)"
+    table_pattern = r"(\|\|\s*.+\s*'''.+'''\s*.+\s*\|\|)"
 
     new_string = ''
     rows = text.splitlines()
@@ -542,6 +543,7 @@ def format_tables(text):
 
     new_string = new_string.replace('||', '|')
 
+    print(f"{new_string"}")
     return new_string
 
 
