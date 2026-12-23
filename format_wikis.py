@@ -543,7 +543,7 @@ def format_tables(text):
 
     new_string = new_string.replace('||', '|')
 
-    print(f"{new_string"}")
+    # print(f"{new_string}")
     return new_string
 
 
