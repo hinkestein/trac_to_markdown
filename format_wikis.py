@@ -558,6 +558,9 @@ def format_tables(text):
             new_string += row + '\n'
             last_row_was_no_table = True
 
+    # replace all table cell headings ||= =|| with ||** **||
+    new_string = new_string.replace('||=', '||**')
+    new_string = new_string.replace('=||', '**||')
     # replace all old table separators || with |
     new_string = new_string.replace('||', '|')
 
