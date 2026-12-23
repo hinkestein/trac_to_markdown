@@ -362,6 +362,22 @@ def format_ticket_links(text, trac_link):
 
     return text
 
+def format_wiki_name(wiki_name):
+    """
+    Formats the wiki name so it can beu used as a filename and follows MS AzDevOps conventions:
+    https://learn.microsoft.com/de-de/azure/devops/project/wiki/wiki-file-structure?view=azure-devops#file-naming-conventions
+    """
+    # no \, /, #, space
+    new_wiki_name = wiki_name.replace('\\', '-')
+    new_wiki_name = new_wiki_name.replace('/', '-')
+    new_wiki_name = new_wiki_name.replace('#', '-')
+    new_wiki_name = new_wiki_name.replace(' ', '-')
+
+    # no first .
+    new_wiki_name = new_wiki_name[1:] if new_wiki_name.startswith(".") else new_wiki_name
+    
+    return new_wiki_name
+
 
 def format_attachments(wiki_attachments, attachment_path, wiki_name, text, new_wikis_folder):
     """
@@ -423,9 +439,7 @@ def format_attachments(wiki_attachments, attachment_path, wiki_name, text, new_w
 
         new_location = f'{directory}/{new_filename}'
 
-        # fix wiki name XXX
-        new_wiki_name = wiki_name.replace('\\', '/')
-        new_wiki_name = new_wiki_name.replace(' ', '-')
+        new_wiki_name = format_wiki_name(wiki_name)
 
         new_location = f"/{att_dir}/{new_wiki_name}/{new_filename}"
 
@@ -451,7 +465,7 @@ def format_attachments(wiki_attachments, attachment_path, wiki_name, text, new_w
 
         del wiki_attachments[wiki_name]
 
-    return text, wiki_attachments, new_wiki_name
+    return text, wiki_attachments
 
 
 def format_unordered_lists(text):
