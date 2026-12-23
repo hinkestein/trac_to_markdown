@@ -443,6 +443,7 @@ def format_attachments(wiki_attachments, attachment_path, wiki_name, text, new_w
 
         new_wiki_name = format_wiki_name(wiki_name)
 
+        print( f"path -> new_location: {path} -> {new_location}")
         shutil.copy(path, new_location)
 
         new_link_location = f"{att_dir}/{new_filename}"
