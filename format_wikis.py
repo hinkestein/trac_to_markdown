@@ -410,7 +410,7 @@ def format_attachments(wiki_attachments, attachment_path, wiki_name, text, new_w
     """
     # print(f"wiki_attachments: {wiki_attachments}")  # this is a dict
     # print(f"attachment_path: {attachment_path}")  # this is a dict
-    print(f"wiki_name: {wiki_name}")
+    print(f"-- format_attachments({wiki_name})")
     
     # attachment directory
     att_dir = ".attachments"
@@ -429,9 +429,10 @@ def format_attachments(wiki_attachments, attachment_path, wiki_name, text, new_w
 
     for m in match:
         filename = m[0]
+        print(f"filename: {filename}")
 
         if filename not in attachment_path.keys():
-            print(f'File {filename} from wiki {wiki_name} not found in attachments')
+            print(f'### File {filename} from wiki {wiki_name} not found in attachments')
             continue
 
         path = preprocessing(attachment_path[filename])
