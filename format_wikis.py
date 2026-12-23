@@ -541,7 +541,7 @@ def format_tables(text):
             if last_row_was_no_table:
                 # header found
                 # process header
-                new_string += row + '\n'
+                new_string += row.replace("'''", '**') + '\n'
                 # add cell line separators
                 columns_count = len(row.split('||')) - 2
                 insert = '|'
