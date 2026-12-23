@@ -561,6 +561,7 @@ def format_tables(text):
     # replace all table cell headings ||= =|| with ||** **||
     new_string = new_string.replace('||=', '||**')
     new_string = new_string.replace('=||', '**||')
+    new_string = new_string.replace('** **', '**')
     # replace all old table separators || with |
     new_string = new_string.replace('||', '|')
 
