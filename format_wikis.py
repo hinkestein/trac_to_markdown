@@ -416,7 +416,9 @@ def format_attachments(wiki_attachments, attachment_path, wiki_name, text, new_w
     att_dir = ".attachments"
     
     # directory = f'C:\\Users\\v.trajkosk\\infoware-trac-wiki\\Attachments\\{wiki_name}\\'  # XXX hardcoded windows path
-    directory = Path(f'{new_wikis_folder}/{att_dir}/{wiki_name}')  # 
+    # directory = Path(f'{new_wikis_folder}/{att_dir}/{wiki_name}')  # 
+    directory = Path(f'{new_wikis_folder}/{att_dir}')  # 
+
     print(f'directory: {str(directory)}')
 
     os.makedirs(os.path.dirname(directory), exist_ok=True)
@@ -441,12 +443,12 @@ def format_attachments(wiki_attachments, attachment_path, wiki_name, text, new_w
 
         new_wiki_name = format_wiki_name(wiki_name)
 
-        new_location = f"/{att_dir}/{new_wiki_name}/{new_filename}"
-
-        replacement = f'![{new_filename}]({new_location})'
-        text = re.sub(image_pattern, replacement, text, 1)
-
         shutil.copy(path, new_location)
+
+        new_link_location = f"{att_dir}/{new_filename}"
+
+        replacement = f'![{new_filename}]({new_link_location})'
+        text = re.sub(image_pattern, replacement, text, 1)
 
         if filename in wiki_attachments[wiki_name]:  
             wiki_attachments[wiki_name].remove(filename)
