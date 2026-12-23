@@ -421,7 +421,8 @@ def format_attachments(wiki_attachments, attachment_path, wiki_name, text, new_w
 
     print(f'directory: {str(directory)}')
 
-    os.makedirs(os.path.dirname(directory), exist_ok=True)
+    # os.makedirs(os.path.dirname(directory), exist_ok=True)
+    os.makedirs(directory, exist_ok=True)
 
     image_pattern = r'\[\[Image\((.+?\.\w+)(\,\w+)?\)\]\]'
     match = re.findall(image_pattern, text)
