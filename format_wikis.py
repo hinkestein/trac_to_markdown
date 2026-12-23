@@ -527,20 +527,38 @@ def format_tables(text):
         text (str): Formatted text in standard markdown
     """
     # table_pattern = r"(\|\|\s*'''.+'''\s*\|\|)"
-    table_pattern = r"(\|\|\s*.+\s*'''.+'''\s*.+\s*\|\|)"
+    # table_pattern = r"(\|\|\s*.+\s*'''.+'''\s*.+\s*\|\|)"
+    # table_pattern = r"(\|\|\s*.+\s*\|\|)"
+    table_pattern = r"(\|\|.+\|\|)"
 
     new_string = ''
     rows = text.splitlines()
 
+    last_row_was_no_table = True
     for row in rows:
-        new_string += row + '\n'
         if re.match(table_pattern, row, re.MULTILINE):
-            columns_count = len(row.split('||')) - 2
-            insert = '|'
-            for i in range(0, columns_count):
-                insert += ' ---- |'
-            new_string += insert + '\n'
+            # table part found
+            if last_row_was_no_table:
+                # header found
+                # process header
+                new_string += row + '\n'
+                # add cell line separators
+                columns_count = len(row.split('||')) - 2
+                insert = '|'
+                for i in range(0, columns_count):
+                    insert += '--|'
+                new_string += insert + '\n'
+            else:
+                # process table fields
+                new_string += row + '\n'
+            last_row_was_no_table = False
+        else:
+            # no table part found
+            # just copy line
+            new_string += row + '\n'
+            last_row_was_no_table = True
 
+    # replace all old table separators || with |
     new_string = new_string.replace('||', '|')
 
     # print(f"{new_string}")
